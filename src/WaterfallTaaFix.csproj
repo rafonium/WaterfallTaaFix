@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>WaterfallTaaFix</AssemblyName>
+    <RootNamespace>WaterfallTaaFix</RootNamespace>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+
+    <!-- Core KSP + Harmony 2.2.1 (installed in GameData/000_Harmony). TUFX & Waterfall are soft-bound at runtime. -->
+    <KspUseCore>true</KspUseCore>
+    <KspUseHarmony>true</KspUseHarmony>
+    <KspDevVerifyOutput>true</KspDevVerifyOutput>
+  </PropertyGroup>
+</Project>
