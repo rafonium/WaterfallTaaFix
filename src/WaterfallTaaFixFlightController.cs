@@ -168,9 +168,70 @@ namespace WaterfallTaaFix
         private string saveMessage = string.Empty;
         private float saveMessageUntil;
 
+        private bool stylesReady;
+        private GUISkin matteSkin;
+        private Texture2D texPopupBg;
+        private Texture2D texWellBg;
+        private Texture2D texSurface1;
+        private Texture2D texSurface2;
+        private Texture2D texAccentFill;
+
+        private static Texture2D MakeSolidTex(Color c)
+        {
+            var t = new Texture2D(1, 1, TextureFormat.RGBA32, false) { hideFlags = HideFlags.HideAndDontSave };
+            t.SetPixel(0, 0, c);
+            t.Apply();
+            return t;
+        }
+
+        private void EnsureStyles()
+        {
+            if (stylesReady) return;
+            stylesReady = true;
+
+            texPopupBg = MakeSolidTex(new Color(0.055f, 0.071f, 0.094f, 0.97f));
+            texWellBg = MakeSolidTex(new Color(0.020f, 0.027f, 0.039f, 1.00f));
+            texSurface1 = MakeSolidTex(new Color(0.075f, 0.094f, 0.133f, 1.00f));
+            texSurface2 = MakeSolidTex(new Color(0.110f, 0.141f, 0.196f, 1.00f));
+            texAccentFill = MakeSolidTex(new Color(0.088f, 0.215f, 0.295f, 1.00f));
+
+            Color fg = new Color(0.957f, 0.969f, 0.980f, 1f);
+            Color fg2 = new Color(0.780f, 0.820f, 0.875f, 1f);
+
+            matteSkin = Instantiate(GUI.skin);
+            matteSkin.hideFlags = HideFlags.HideAndDontSave;
+
+            matteSkin.window = new GUIStyle(GUI.skin.window) { border = new RectOffset(0, 0, 0, 0) };
+            matteSkin.window.normal.background = texPopupBg;
+            matteSkin.window.onNormal.background = texPopupBg;
+            matteSkin.window.normal.textColor = fg;
+            matteSkin.window.onNormal.textColor = fg;
+
+            matteSkin.box = new GUIStyle(GUI.skin.box) { border = new RectOffset(0, 0, 0, 0) };
+            matteSkin.box.normal.background = texWellBg;
+            matteSkin.box.normal.textColor = fg2;
+
+            matteSkin.button = new GUIStyle(GUI.skin.button) { border = new RectOffset(0, 0, 0, 0) };
+            matteSkin.button.normal.background = texSurface1;
+            matteSkin.button.hover.background = texSurface2;
+            matteSkin.button.active.background = texAccentFill;
+            matteSkin.button.onNormal.background = texAccentFill;
+            matteSkin.button.onHover.background = texAccentFill;
+            matteSkin.button.normal.textColor = fg2;
+            matteSkin.button.hover.textColor = fg;
+            matteSkin.button.active.textColor = fg;
+
+            matteSkin.label = new GUIStyle(GUI.skin.label);
+            matteSkin.label.normal.textColor = fg2;
+        }
+
         private void OnGUI()
         {
-            windowRect = GUILayout.Window(windowId, windowRect, DrawWindow, "Waterfall TAA Fix v1.2 (Alt+Shift+W)");
+            EnsureStyles();
+            GUISkin prevSkin = GUI.skin;
+            GUI.skin = matteSkin;
+            windowRect = GUILayout.Window(windowId, windowRect, DrawWindow, "Waterfall TAA Fix v1.2 (Alt+Shift+W)", matteSkin.window);
+            GUI.skin = prevSkin;
         }
 
         private void DrawWindow(int id)
